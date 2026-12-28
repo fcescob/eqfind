@@ -1,0 +1,99 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.2"
+edition = "2024"
+license = "LicenseRef-MITNC-1.0"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.dependencies]
+faer = { version = "0.24", default-features = false, features = ["std", "linalg"] }
+rayon = "1.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+num-bigint = "0.4"
+num-integer = "0.1"
+num-traits = "0.2"
+rustc-hash = "2"
+eqfind-linalg = { path = "crates/linalg" }
+eqfind-mpmath = { path = "crates/mpmath" }
+eqfind-npyrand = { path = "crates/npyrand" }
+eqfind-optimize = { path = "crates/optimize" }
+eqfind-expr = { path = "crates/expr" }
+eqfind-core = { path = "crates/core" }
+eqfind-recursive = { path = "crates/recursive" }
+eqfind-anova = { path = "crates/anova" }
+eqfind-certify = { path = "crates/certify" }
+eqfind-compositum = { path = "crates/compositum" }
+eqfind-differential = { path = "crates/differential" }
+eqfind-evolve = { path = "crates/evolve" }
+eqfind-harmonic = { path = "crates/harmonic" }
+eqfind-hidden = { path = "crates/hidden" }
+eqfind-holes = { path = "crates/holes" }
+eqfind = { path = "crates/eqfind" }
+eqfind-latent = { path = "crates/latent" }
+eqfind-leaf = { path = "crates/leaf" }
+eqfind-lift = { path = "crates/lift" }
+eqfind-nested = { path = "crates/nested" }
+eqfind-npz = { path = "crates/npz" }
+eqfind-parsimony = { path = "crates/parsimony" }
+eqfind-passive = { path = "crates/passive" }
+eqfind-policy = { path = "crates/policy" }
+eqfind-refine = { path = "crates/refine" }
+eqfind-vector = { path = "crates/vector" }
+eqfind-weighted = { path = "crates/weighted" }
+eqfind-beam = { path = "crates/beam" }
+eqfind-pencil = { path = "crates/pencil" }
+eqfind-attention = { path = "crates/attention" }
+eqfind-guided = { path = "crates/guided" }
+eqfind-compiler = { path = "crates/compiler" }
+eqfind-atlas = { path = "crates/atlas" }
+eqfind-observable = { path = "crates/observable" }
+eqfind-jets = { path = "crates/jets" }
+eqfind-ring = { path = "crates/ring" }
+eqfind-counterfactual = { path = "crates/counterfactual" }
+eqfind-graph = { path = "crates/graph" }
+eqfind-reactor = { path = "crates/reactor" }
+eqfind-pursuit = { path = "crates/pursuit" }
+eqfind-phase = { path = "crates/phase" }
+eqfind-native = { path = "crates/native" }
+eqfind-frontier = { path = "crates/frontier" }
+eqfind-repair = { path = "crates/repair" }
+eqfind-neural = { path = "crates/neural" }
+eqfind-design = { path = "crates/design" }
+eqfind-characters = { path = "crates/characters" }
+eqfind-orbit = { path = "crates/orbit" }
+eqfind-growth = { path = "crates/growth" }
+eqfind-projective = { path = "crates/projective" }
+eqfind-cross = { path = "crates/cross" }
+eqfind-experiment = { path = "crates/experiment" }
+eqfind-classes = { path = "crates/classes" }
+eqfind-extend = { path = "crates/extend" }
+sha2 = "0.10"
+
+[profile.dev]
+opt-level = 2
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = false
+
+# Keep unwinding inside the library so callers receive an error instead of losing their process.
+[profile.ffi]
+inherits = "release"
+panic = "unwind"
+lto = "thin"
+codegen-units = 8
+strip = "symbols"

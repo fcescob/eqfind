@@ -1,0 +1,16 @@
+[package]
+name = "eqfind-phase"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+eqfind-core = { workspace = true }
+eqfind-evolve = { workspace = true }
+eqfind-npyrand = { workspace = true }
+eqfind-optimize = { workspace = true }
+eqfind-pursuit = { workspace = true }
+
+[lints]
+workspace = true

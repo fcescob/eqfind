@@ -1,0 +1,15 @@
+[package]
+name = "eqfind-recursive"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+eqfind-core = { workspace = true }
+eqfind-npyrand = { workspace = true }
+rayon = { workspace = true }
+rustc-hash = { workspace = true }
+
+[lints]
+workspace = true

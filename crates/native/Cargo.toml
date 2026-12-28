@@ -1,0 +1,16 @@
+[package]
+name = "eqfind-native"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+eqfind-core = { workspace = true }
+eqfind-evolve = { workspace = true }
+eqfind-leaf = { workspace = true }
+rayon = { workspace = true }
+rustc-hash = { workspace = true }
+
+[lints]
+workspace = true

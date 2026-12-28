@@ -1,0 +1,11 @@
+/target
+/target-*
+/.worktrees/
+/bench/out
+/dist/
+/build/
+/uv.lock
+*.egg-info/
+__pycache__/
+.DS_Store
+.venv/

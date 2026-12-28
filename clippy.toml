@@ -1,0 +1,1 @@
+ignore-interior-mutability = ["eqfind_expr::expr::Expr", ".."]

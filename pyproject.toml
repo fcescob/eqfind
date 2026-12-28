@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "eqfind"
+version = "0.1.2"
+description = "Fast symbolic regression on CPU with a native Rust solver"
+requires-python = ">=3.10"
+license = "LicenseRef-MITNC-1.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/*.txt"]
+
+[project.urls]
+Homepage = "https://eqfind.pages.dev/"
+Documentation = "https://eqfind.pages.dev/docs/python/"
+Source = "https://eqfind.pages.dev/eqfind.git"
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/eqfind"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"include/eqfind.h" = "eqfind/include/eqfind.h"
+
+[tool.hatch.build.targets.wheel.hooks.custom]
+path = "python/build_hook.py"
+
+[tool.hatch.build.targets.sdist]
+include = ["/Cargo.toml", "/Cargo.lock", "/crates", "/include", "/python", "/examples/fit.c", "/examples/fit.py", "/examples/triangle.py"]
+exclude = ["/crates/*/tests", "/crates/eqfind/src/bin"]

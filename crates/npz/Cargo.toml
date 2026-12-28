@@ -1,0 +1,12 @@
+[package]
+name = "eqfind-npz"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+miniz_oxide = { version = "0.9", default-features = false, features = ["with-alloc"] }
+
+[lints]
+workspace = true

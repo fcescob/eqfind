@@ -1,0 +1,12 @@
+[package]
+name = "eqfind-weighted"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+eqfind-core = { workspace = true }
+
+[lints]
+workspace = true

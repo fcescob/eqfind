@@ -1,0 +1,18 @@
+[package]
+name = "eqfind-characters"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+eqfind-core = { workspace = true }
+eqfind-design = { workspace = true }
+eqfind-mpmath = { workspace = true }
+eqfind-npyrand = { workspace = true }
+eqfind-phase = { workspace = true }
+eqfind-repair = { workspace = true }
+num-bigint = { workspace = true }
+
+[lints]
+workspace = true

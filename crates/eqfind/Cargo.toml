@@ -1,0 +1,52 @@
+[package]
+name = "eqfind"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Symbolic law discovery from numeric tables"
+
+[features]
+accelerate = ["eqfind-linalg/accelerate", "eqfind-neural/accelerate"]
+
+[dependencies]
+eqfind-atlas = { workspace = true }
+eqfind-beam = { workspace = true }
+eqfind-certify = { workspace = true }
+eqfind-compiler = { workspace = true }
+eqfind-compositum = { workspace = true }
+eqfind-core = { workspace = true }
+eqfind-counterfactual = { workspace = true }
+eqfind-differential = { workspace = true }
+eqfind-extend = { workspace = true }
+eqfind-frontier = { workspace = true }
+eqfind-graph = { workspace = true }
+eqfind-guided = { workspace = true }
+eqfind-harmonic = { workspace = true }
+eqfind-hidden = { workspace = true }
+eqfind-holes = { workspace = true }
+eqfind-latent = { workspace = true }
+eqfind-lift = { workspace = true }
+eqfind-linalg = { workspace = true }
+eqfind-native = { workspace = true }
+eqfind-nested = { workspace = true }
+eqfind-neural = { workspace = true }
+eqfind-npyrand = { workspace = true }
+eqfind-npz = { workspace = true }
+eqfind-observable = { workspace = true }
+eqfind-parsimony = { workspace = true }
+eqfind-passive = { workspace = true }
+eqfind-pencil = { workspace = true }
+eqfind-phase = { workspace = true }
+eqfind-policy = { workspace = true }
+eqfind-reactor = { workspace = true }
+eqfind-recursive = { workspace = true }
+eqfind-refine = { workspace = true }
+eqfind-vector = { workspace = true }
+rayon = { workspace = true }
+rustc-hash = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

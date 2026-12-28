@@ -1,0 +1,76 @@
+#!/bin/sh
+set -eu
+
+fail() {
+    printf 'eqfind: %s\n' "$1" >&2
+    exit 1
+}
+
+fetch() {
+    curl -q --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+        --connect-timeout 15 --max-time 300 --output "$tmp/$1" "$release/$1"
+    if command -v sha256sum >/dev/null 2>&1; then
+        actual=$(sha256sum < "$tmp/$1")
+    else
+        actual=$(shasum -a 256 < "$tmp/$1")
+    fi
+    [ "${actual%% *}" = "$2" ] || fail "SHA-256 mismatch for $1; nothing installed."
+}
+
+install_eqfind() {
+    release='@release@'
+    case $release in
+        https://*) ;;
+        *) fail 'Use the published installer, not the source template.' ;;
+    esac
+    case $(uname -s) in
+        Darwin) os=apple-darwin ;;
+        Linux) os=unknown-linux-musl ;;
+        *) fail 'Supported operating systems: macOS and Linux.' ;;
+    esac
+    case $(uname -m) in
+        arm64|aarch64) arch=aarch64 ;;
+        x86_64|amd64) arch=x86_64 ;;
+        *) fail 'Supported architectures: arm64 and x86_64.' ;;
+    esac
+    asset=eqfind-$arch-$os
+    case $asset in
+        eqfind-aarch64-apple-darwin) digest='@eqfind-aarch64-apple-darwin.gz@' ;;
+        eqfind-x86_64-apple-darwin) digest='@eqfind-x86_64-apple-darwin.gz@' ;;
+        eqfind-aarch64-unknown-linux-musl) digest='@eqfind-aarch64-unknown-linux-musl.gz@' ;;
+        eqfind-x86_64-unknown-linux-musl) digest='@eqfind-x86_64-unknown-linux-musl.gz@' ;;
+        *) fail 'No binary for this platform.' ;;
+    esac
+    command -v sha256sum >/dev/null 2>&1 || command -v shasum >/dev/null 2>&1 ||
+        fail 'Install sha256sum or shasum first.'
+    command -v gzip >/dev/null 2>&1 || fail 'Install gzip first.'
+
+    bin=${EQFIND_INSTALL_DIR:-"$HOME/.local/bin"}
+    case $bin in /*) ;; *) bin=$PWD/$bin ;; esac
+    mkdir -p "$bin"
+    for path in "$bin/eqfind" "$bin/eqfind.NOTICES.txt"; do
+        if [ -L "$path" ] || { [ -e "$path" ] && [ ! -f "$path" ]; }; then
+            fail "Refusing to replace $path. Set EQFIND_INSTALL_DIR to another directory."
+        fi
+    done
+
+    # Stage on the destination filesystem so the binary is replaced atomically.
+    tmp=$(mktemp -d "$bin/.eqfind.XXXXXXXX")
+    trap 'rm -rf "$tmp"' 0
+    trap 'exit 1' HUP INT TERM
+    fetch "$asset.gz" "$digest"
+    fetch NOTICES.txt '@NOTICES.txt@'
+    gzip -dc "$tmp/$asset.gz" > "$tmp/$asset"
+    chmod 755 "$tmp/$asset"
+    chmod 644 "$tmp/NOTICES.txt"
+    mv -f "$tmp/NOTICES.txt" "$bin/eqfind.NOTICES.txt"
+    mv -f "$tmp/$asset" "$bin/eqfind"
+    printf 'Installed EqFind %s at %s/eqfind\n' "${release##*/}" "$bin"
+    case :${PATH-}: in
+        *:"$bin":*) ;;
+        *) printf 'Add %s to PATH to run eqfind by name.\n' "$bin" ;;
+    esac
+}
+
+# Keep the call last so an incomplete pipe cannot start an installation.
+install_eqfind

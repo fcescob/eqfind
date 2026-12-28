@@ -1,0 +1,17 @@
+[package]
+name = "eqfind-observable"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+eqfind-core = { workspace = true }
+eqfind-npyrand = { workspace = true }
+eqfind-optimize = { workspace = true }
+eqfind-certify = { workspace = true }
+rayon = { workspace = true }
+faer = { workspace = true }
+
+[lints]
+workspace = true

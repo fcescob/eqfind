@@ -1,0 +1,18 @@
+[package]
+name = "eqfind-classes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+eqfind-core = { workspace = true }
+eqfind-design = { workspace = true }
+eqfind-leaf = { workspace = true }
+eqfind-mpmath = { workspace = true }
+eqfind-native = { workspace = true }
+eqfind-repair = { workspace = true }
+num-bigint = { workspace = true }
+
+[lints]
+workspace = true

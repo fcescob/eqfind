@@ -1,0 +1,19 @@
+[package]
+name = "eqfind-guided"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+eqfind-core = { workspace = true }
+eqfind-attention = { workspace = true }
+eqfind-passive = { workspace = true }
+eqfind-vector = { workspace = true }
+eqfind-holes = { workspace = true }
+eqfind-lift = { workspace = true }
+eqfind-policy = { workspace = true }
+eqfind-recursive = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,22 @@
+{"problems":[
+  {"id": "test_1", "n": 48, "d": 7, "offset": 0},
+  {"id": "test_2", "n": 48, "d": 6, "offset": 384},
+  {"id": "test_3", "n": 48, "d": 4, "offset": 720},
+  {"id": "test_4", "n": 48, "d": 5, "offset": 960},
+  {"id": "test_5", "n": 48, "d": 4, "offset": 1248},
+  {"id": "test_6", "n": 48, "d": 7, "offset": 1488},
+  {"id": "test_7", "n": 48, "d": 5, "offset": 1872},
+  {"id": "test_8", "n": 48, "d": 4, "offset": 2160},
+  {"id": "test_9", "n": 48, "d": 5, "offset": 2400},
+  {"id": "test_10", "n": 48, "d": 3, "offset": 2688},
+  {"id": "test_11", "n": 48, "d": 4, "offset": 2880},
+  {"id": "test_12", "n": 48, "d": 5, "offset": 3120},
+  {"id": "test_13", "n": 48, "d": 5, "offset": 3408},
+  {"id": "test_14", "n": 48, "d": 5, "offset": 3696},
+  {"id": "test_15", "n": 48, "d": 4, "offset": 3984},
+  {"id": "test_16", "n": 48, "d": 6, "offset": 4224},
+  {"id": "test_17", "n": 48, "d": 6, "offset": 4560},
+  {"id": "test_18", "n": 48, "d": 5, "offset": 4896},
+  {"id": "test_19", "n": 48, "d": 6, "offset": 5184},
+  {"id": "test_20", "n": 48, "d": 7, "offset": 5520}
+]}

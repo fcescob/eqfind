@@ -1,0 +1,100 @@
+{
+  "benchmark": "SRBF / Livermore 2 v2",
+  "release": "2026-12",
+  "repeat": 1,
+  "manifest": "https://huggingface.co/datasets/psaegert/symbolic-data-assets/resolve/275de09ab1e33b673c3f39cd736d1f50d978ec9f/draws/2026-12/manifest.json",
+  "manifest_sha256": "9f144ad7668aa7cfb88aafb8071a863b9ec8c5a2f2c77f5b372051b147f082ce",
+  "draw": {
+    "version": 2,
+    "problems": 150,
+    "source_sha256": "7e7878728da16f46ae3f2a3074a6de594fa7b4a88b61e1125593a42a8d1c06d5",
+    "draws_url": "https://huggingface.co/datasets/psaegert/symbolic-data-assets/resolve/275de09ab1e33b673c3f39cd736d1f50d978ec9f/draws/2026-12/livermore2/repeat-1.npz",
+    "draws_sha256": "3a99ececd5c2a7a133e8aadf0d512667afbf1e3da42822ec712c1aec2d592523"
+  },
+  "jobs": 8,
+  "threads_per_search": 1,
+  "solver_order": [
+    "EqFind",
+    "Operon",
+    "PySR"
+  ],
+  "python": "3.12.16",
+  "seed": "srbf operon.run_seed(X, y, 0) per problem",
+  "packages": {
+    "srbf": "0.22.0",
+    "pyoperon": "0.6.1",
+    "pysr": "2.7.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "scikit-learn": "1.10.0"
+  },
+  "EqFind": {
+    "sha256": "d9a5f071d128c88e3e40580e0bd8499f69daa4da76f5ff34cf9a61e430563917",
+    "mode": "default, sequential"
+  },
+  "Operon": {
+    "evaluations": 1000000,
+    "config": {
+      "objectives": [
+        "r2",
+        "length"
+      ],
+      "optimizer": "lm",
+      "optimizer_iterations": 1,
+      "local_search_probability": 1.0,
+      "lamarckian_probability": 1.0,
+      "offspring_generator": "basic",
+      "reinserter": "keep-best",
+      "female_selector": "tournament",
+      "male_selector": "tournament",
+      "tournament_size": 5,
+      "epsilon": 1e-05,
+      "population_size": 1000,
+      "pool_size": null,
+      "brood_size": 5,
+      "max_length": 50,
+      "max_depth": 10,
+      "initialization_method": "btc",
+      "generations": 1000,
+      "model_selection_criterion": "minimum_description_length",
+      "add_model_scale_term": true,
+      "add_model_intercept_term": true,
+      "n_threads": 1,
+      "max_time": null
+    },
+    "symbols": "add,sub,mul,div,pow,abs,sin,cos,tan,asin,acos,atan,sinh,cosh,tanh,exp,log,sqrt,cbrt,constant,variable"
+  },
+  "PySR": {
+    "iterations": 100,
+    "timeout_seconds": 60,
+    "selection": "best",
+    "unary": [
+      "neg",
+      "abs",
+      "inv",
+      "sin",
+      "cos",
+      "tan",
+      "asin",
+      "acos",
+      "atan",
+      "sinh",
+      "cosh",
+      "tanh",
+      "asinh",
+      "acosh",
+      "atanh",
+      "exp",
+      "log"
+    ],
+    "binary": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "^",
+      "rootn(x::T, n::T) where {T} = (isfinite(n) && n == round(n) && n != 0 && abs(n) < 9.007199254740992e15) ? ((x >= 0) ? abs(x)^(one(T)/n) : (isodd(Int(abs(n))) ? -abs(x)^(one(T)/n) : T(NaN))) : T(NaN)"
+    ]
+  }
+}

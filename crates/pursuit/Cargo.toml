@@ -1,0 +1,16 @@
+[package]
+name = "eqfind-pursuit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+eqfind-core = { workspace = true }
+eqfind-optimize = { workspace = true }
+
+[features]
+audit = []
+
+[lints]
+workspace = true

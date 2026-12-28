@@ -1,0 +1,20 @@
+[package]
+name = "eqfind-counterfactual"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+eqfind-core = { workspace = true }
+eqfind-npyrand = { workspace = true }
+eqfind-observable = { workspace = true }
+eqfind-jets = { workspace = true }
+eqfind-ring = { workspace = true }
+eqfind-vector = { workspace = true }
+eqfind-certify = { workspace = true }
+rayon = { workspace = true }
+faer = { workspace = true }
+
+[lints]
+workspace = true

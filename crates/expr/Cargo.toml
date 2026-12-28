@@ -1,0 +1,16 @@
+[package]
+name = "eqfind-expr"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+eqfind-mpmath = { workspace = true }
+num-bigint = { workspace = true }
+num-integer = { workspace = true }
+num-traits = { workspace = true }
+rustc-hash = { workspace = true }
+
+[lints]
+workspace = true

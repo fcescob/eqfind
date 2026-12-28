@@ -1,0 +1,19 @@
+[package]
+name = "eqfind-jets"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+eqfind-core = { workspace = true }
+eqfind-npyrand = { workspace = true }
+eqfind-optimize = { workspace = true }
+num-bigint = { workspace = true }
+num-integer = { workspace = true }
+num-traits = { workspace = true }
+rayon = { workspace = true }
+rustc-hash = { workspace = true }
+
+[lints]
+workspace = true

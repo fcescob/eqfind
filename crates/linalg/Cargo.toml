@@ -1,0 +1,16 @@
+[package]
+name = "eqfind-linalg"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+accelerate = []
+
+[dependencies]
+faer = { workspace = true }
+num-complex = { version = "0.4", default-features = false, features = ["std"] }
+
+[lints.rust]
+unsafe_code = "deny"

@@ -1,0 +1,31 @@
+[package]
+name = "eqfind-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "eqfind"
+path = "src/main.rs"
+
+[lib]
+name = "eqfind_cli"
+path = "src/lib.rs"
+
+[features]
+accelerate = ["eqfind/accelerate"]
+
+[dependencies]
+eqfind = { workspace = true }
+eqfind-core = { workspace = true }
+eqfind-npyrand = { workspace = true }
+eqfind-weighted = { workspace = true }
+rustix = { version = "1", default-features = false, features = ["std", "termios"] }
+signal-hook = { version = "0.4", default-features = false }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,123 @@
+[
+  {
+    "case": "kepler",
+    "train": 5,
+    "equation": "log_days = 1.5017162847918455*log_distance + 5.8998344026816421",
+    "rows": 1,
+    "rmse": 0.0011266462795757515,
+    "max_error": 0.0011266462795757515,
+    "r2": null,
+    "exponent": 1.5017162847918455,
+    "exponent_se": 0.0006018159447941619,
+    "mercury_days": 88.06582983481131,
+    "observed_days": 87.96666666666664
+  },
+  {
+    "case": "mercury",
+    "train": 187,
+    "equation": "residual_arcsec = -2.5924280426088973*longitude - 0.1397986448393152*mean_motion - 2.0814107394613708*eccentricity + 18.958707239018327*perihelion - 0.043840480746133552*eccentricity_drift + 0.43053724063054299*perihelion_drift",
+    "arcsec_per_century": 43.0537240630543,
+    "se": 16.496828326874496,
+    "relativity": 42.98059522789056
+  },
+  {
+    "case": "mergers",
+    "train": 372,
+    "equation": "excess = 4.8499192747527964*d - 0.14724613017867216*ud - 0.51197760886867127*xd - 1.0968098876063241*d2",
+    "rows": 2730,
+    "rmse": 0.02616295435319135,
+    "max_error": 0.1435254141253284,
+    "r2": 0.9992911554455283,
+    "circular": {
+      "runs": 14,
+      "wins": 14,
+      "single_rmse": 0.03141802892442592,
+      "response_rmse": 0.013567940426540491
+    },
+    "eccentric": {
+      "runs": 30,
+      "wins": 30,
+      "single_rmse": 0.036002354216310296,
+      "response_rmse": 0.02118047433934266
+    },
+    "high-q": {
+      "runs": 47,
+      "wins": 47,
+      "single_rmse": 0.040461640505093426,
+      "response_rmse": 0.030561504138444728
+    }
+  },
+  {
+    "case": "heavy-ball",
+    "train": 36,
+    "equation": "S3 = beta**2 + 2*beta + 3",
+    "rows": 35,
+    "rmse": 2.2402344847742094e-11,
+    "max_error": 6.346837332917393e-11,
+    "r2": 1.0,
+    "rational_identity": true,
+    "max_sdp_error": 8.547651475510065e-11,
+    "reduced_precision_rows": 46
+  },
+  {
+    "case": "extragradient",
+    "train": 40,
+    "equation": "c = (-h**4 + h**2)/(h**4 - h**2 + 1)",
+    "rows": 39,
+    "rmse": 8.828569696384504e-15,
+    "max_error": 3.917286760465128e-14,
+    "r2": 1.0,
+    "rational_identity": true,
+    "max_sdp_error": 4.7628567756419216e-14,
+    "reduced_precision_rows": 0
+  },
+  {
+    "case": "ogda",
+    "train": 40,
+    "equation": "c = 3*h**2*(1 - 1/(3*h**2))/(2*(1 - 1/(2*h**2)))",
+    "rows": 39,
+    "rmse": 1.76218675436066e-14,
+    "max_error": 6.896590472447683e-14,
+    "r2": 1.0,
+    "rational_identity": true,
+    "max_sdp_error": 2.089198952726079e-11,
+    "reduced_precision_rows": 16
+  },
+  {
+    "case": "syracuse",
+    "train": 48,
+    "equation": "energy = (z**2/4 + 1)/(z**2/12 + z/3 + 1/3)",
+    "rows": 512,
+    "rmse": 5.217428569264051e-16,
+    "max_error": 2.8356357822084394e-15,
+    "r2": 1.0,
+    "rational_identity": true
+  },
+  {
+    "case": "sensor-clean",
+    "train": 120,
+    "equation": "y = 0.29999999999803006*x+(1.199999999999727-0.1499999999999175*T)*cos(0.3999999999992616+x*(7.499999999999486+0.7999999999998916*T))-1.1523447039233247e-12",
+    "rows": 400,
+    "rmse": 9.864709482249433e-12,
+    "max_error": 4.616298130995516e-11,
+    "r2": 1.0
+  },
+  {
+    "case": "sensor-noisy",
+    "train": 120,
+    "equation": "y = 0.30165634914439154*x + 0.14841673612547948*(T - 8.074689786835684)*sin(4*x*T/5 + 15*x/2 - 1.1696600198536753)",
+    "rows": 400,
+    "rmse": 0.0022261519275251058,
+    "max_error": 0.005628802652305172,
+    "r2": 0.9999931820798864
+  },
+  {
+    "case": "volatility",
+    "train": 120,
+    "equation": "iv = alpha*nu*(T*(0.25*alpha*rho - 0.12*rho**2*nu + nu*(-0.004999999998253616*rho**2 + 1.14194052891165e-12*rho/T**2 + 0.003333333332874774) + 0.08*nu) + 1/nu)",
+    "rows": 300,
+    "rmse": 4.1537678865865886e-13,
+    "max_error": 9.854978749815686e-13,
+    "r2": 1.0
+  }
+]

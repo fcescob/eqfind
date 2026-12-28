@@ -1,0 +1,21 @@
+mod dop853_coefficients;
+mod ivp;
+mod least_squares;
+mod leastsq;
+mod lsq_linear;
+mod minpack;
+mod quad;
+mod scalar;
+mod svd;
+mod trf;
+mod util;
+mod vector_function;
+mod zeros;
+
+pub use ivp::{Atol, EventFn, IvpError, IvpEvent, IvpMethod, IvpOptions, IvpResult, solve_ivp};
+pub use least_squares::{Bounds, JacobianFn, LsqError, LsqMethod, LsqOptions, LsqResult, TryLsqError, XScale, least_squares, try_least_squares};
+pub use leastsq::{LeastsqError, LeastsqOptions, LeastsqResult, TryLeastsqError, leastsq, try_leastsq};
+pub use lsq_linear::{LsqLinearError, LsqLinearOptions, LsqLinearResult, lsq_linear};
+pub use quad::{QuadError, QuadOptions, QuadResult, quad};
+pub use scalar::{Bracket, MinimizeScalarError, MinimizeScalarOptions, ScalarMethod, ScalarResult, minimize_scalar};
+pub use zeros::{BRENTQ_MAXITER, BRENTQ_RTOL, BRENTQ_XTOL, BrentqError, RootResults, brentq};
